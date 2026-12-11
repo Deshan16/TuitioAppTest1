@@ -1,0 +1,5 @@
+.tabs { display: flex; gap: 4px; padding-bottom: 0; }
+.tabs button[aria-pressed="true"] { border-bottom: 3px solid var(--saffron); }
+.line { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 20px; margin: 8px 0; }
+.tick { display: flex; align-items: center; gap: 12px; padding: 10px 16px; margin: 6px 0; cursor: pointer; }
+.tick input { min-height: 0; width: 20px; height: 20px; accent-color: var(--action); }
