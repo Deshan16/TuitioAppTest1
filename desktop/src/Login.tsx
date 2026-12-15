@@ -1,3 +1,4 @@
+import logoFull from "./assets/logo-full.png";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { api, setToken } from "./api";
@@ -24,6 +25,7 @@ export default function Login({ onLogin }: { onLogin: () => void }) {
 
   return (
     <form className="login" onSubmit={submit}>
+      <img className="login-logo" src={logoFull} alt="ACME Institute" />
       <h1>Tuition Manager</h1>
       <input placeholder="Username" value={username} autoFocus required
         onChange={(e) => setUsername(e.target.value)} />

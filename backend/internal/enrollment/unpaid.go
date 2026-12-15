@@ -35,7 +35,7 @@ func (h *Handler) unpaid(w http.ResponseWriter, r *http.Request) {
 		JOIN LATERAL (SELECT monthly_fee_cents FROM course_fee
 		  WHERE course_id = c.course_id AND from_month <= $1::text::date
 		  ORDER BY from_month DESC LIMIT 1) f ON true
-		WHERE a.status <> 'absent' AND s.session_date >= $1::text::date
+		WHERE a.status <> 'absent' AND s.status <> 'cancelled' AND s.session_date >= $1::text::date
 		  AND s.session_date < $1::text::date + interval '1 month'
 		GROUP BY st.student_id, c.course_id, su.subject_name, f.monthly_fee_cents
 		ORDER BY st.student_name`, month)

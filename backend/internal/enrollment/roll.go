@@ -88,7 +88,8 @@ func (h *Handler) saveRoll(w http.ResponseWriter, r *http.Request) {
 			  AND e.student_id = ANY($3::bigint[]) AND e.enrolled_on <= s.session_date
 			  AND (e.left_on IS NULL OR e.left_on >= s.session_date)
 			ON CONFLICT (student_id, session_id) DO UPDATE
-			SET status = excluded.status, marked_by = excluded.marked_by, marked_at = now()`,
+			SET status = CASE WHEN excluded.status = 'present' AND attendance.status = 'late'
+			                   THEN 'late' ELSE excluded.status END, marked_by = excluded.marked_by, marked_at = now()`,
 			course, in.Date, in.Students, user.ID, in.Present)
 		saved = tag.RowsAffected()
 		return err

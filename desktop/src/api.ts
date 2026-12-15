@@ -14,6 +14,7 @@ export class ApiError extends Error {
 // Kept in memory only, so staff log in again after closing the app.
 let token = "";
 export const setToken = (t: string) => { token = t; };
+export const getToken = () => token;
 
 export async function api<T>(
   path: string, body?: unknown, method = body === undefined ? "GET" : "POST",

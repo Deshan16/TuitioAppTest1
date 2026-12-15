@@ -20,6 +20,9 @@ func NewHandler(s *Store) *Handler { return &Handler{store: s} }
 
 func (h *Handler) Register(mux *http.ServeMux) {
 	mux.HandleFunc("POST /api/v1/auth/login", h.login)
+	mux.Handle("GET /api/v1/teachers/{id}/login", h.Require(http.HandlerFunc(h.getTeacherLogin), "admin"))
+	mux.Handle("POST /api/v1/teachers/{id}/login", h.Require(http.HandlerFunc(h.createTeacherLogin), "admin"))
+	mux.Handle("PUT /api/v1/teachers/{id}/login", h.Require(http.HandlerFunc(h.updateTeacherLogin), "admin"))
 	mux.Handle("GET /api/v1/staff", h.Require(http.HandlerFunc(h.listStaff), "admin"))
 	mux.Handle("POST /api/v1/staff", h.Require(http.HandlerFunc(h.createStaff), "admin"))
 	mux.Handle("PUT /api/v1/staff/{id}", h.Require(http.HandlerFunc(h.updateStaff), "admin"))

@@ -1,0 +1,29 @@
+.section { margin: 28px 0 12px; }
+.toolbar { display: flex; gap: 10px; margin-bottom: 16px; }
+.toolbar input { flex: 1; max-width: 480px; }
+.notice { color: var(--accent-bright); font-weight: 600; }
+.panel { margin-bottom: 16px; }
+
+.sess-list { display: flex; flex-direction: column; gap: 10px; }
+.sess-row { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 16px;
+  width: 100%; padding: 14px 18px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line-strong);
+  border-radius: var(--radius-md); }
+.sess-row:hover:not(:disabled) { background: var(--surface-hover); }
+.sess-row.ongoing { border-left-color: var(--accent-bright); background: var(--accent-soft); }
+.sess-row.scheduled { border-left-color: var(--warning); }
+.sess-row.completed { opacity: .6; }
+.sess-row.cancelled { border-left-color: var(--danger); opacity: .6; cursor: default; }
+.sess-row small { display: block; color: var(--muted-strong); }
+.sess-time { font-size: 1.15rem; font-weight: 700; }
+.sess-state { text-align: right; font-weight: 600; }
+
+.swin { max-width: 520px; margin: 0 auto; padding: 20px; }
+.swin h2 { margin: 0; }
+.timing { color: var(--accent-bright); font-weight: 700; margin: 4px 0 14px; }
+.facts { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 0 0 16px; }
+.facts dt { color: var(--muted-strong); }
+.facts dd { margin: 0; font-weight: 600; }
+.roll-row { display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid var(--line); }
+.warn { color: var(--warning); font-weight: 600; }

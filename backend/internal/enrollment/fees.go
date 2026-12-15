@@ -53,7 +53,7 @@ func loadSummary(ctx context.Context, q querier, id ref, month string) (summary,
 		   WHERE course_id = $2 AND from_month <= e.enrolled_on
 		   ORDER BY from_month DESC LIMIT 1), 0),
 		 (SELECT count(*) FROM attendance a JOIN session s USING (session_id)
-		   WHERE a.student_id = $1 AND s.course_id = $2 AND a.status <> 'absent'
+		   WHERE a.student_id = $1 AND s.course_id = $2 AND a.status <> 'absent' AND s.status <> 'cancelled'
 		     AND s.session_date >= $3::text::date
 		     AND s.session_date < $3::text::date + interval '1 month'),
 		 (SELECT coalesce(sum(amount_cents), 0)::bigint FROM payment

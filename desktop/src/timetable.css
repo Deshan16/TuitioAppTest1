@@ -1,0 +1,16 @@
+.tt { display: flex; overflow-x: auto; padding-bottom: 120px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-lg); }
+.tt-times { flex: 0 0 60px; }
+.tt-day { border-left: 1px solid var(--line); }
+.tt-head { height: 44px; line-height: 44px; text-align: center; font-weight: 700; border-bottom: 1px solid var(--line-strong); }
+.tt-body { position: relative; margin-top: 10px; }
+.tt-times span { position: absolute; right: 8px; transform: translateY(-50%); font-size: .8rem; color: var(--muted); }
+.tt .tt-event { position: absolute; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+  gap: 2px; margin: 0; padding: 8px; overflow: hidden; text-align: left; font: inherit; font-size: .85rem; color: var(--ink);
+  background: var(--surface-raised); border: 1px solid var(--line-strong); border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm); cursor: pointer; }
+.tt .tt-event:hover { background: var(--surface-hover); }
+.tt .tt-event.open { z-index: 5; width: 220px; height: auto !important; min-height: 130px;
+  border-color: var(--accent-bright); box-shadow: var(--shadow-lg); }
+.plain { display: contents; }
+.plain :disabled { opacity: .75; cursor: default; }

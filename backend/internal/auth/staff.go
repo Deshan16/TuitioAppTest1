@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"errors"
 	"net/http"
 	"strconv"
 	"strings"
@@ -22,7 +23,7 @@ func validPassword(p string) bool { return len(p) >= 10 && len(p) <= 72 }
 
 func (h *Handler) listStaff(w http.ResponseWriter, r *http.Request) {
 	rows, err := h.store.db.Query(r.Context(),
-		`SELECT staff_id, username, role, is_active FROM staff ORDER BY username`)
+		`SELECT staff_id, username, role, is_active FROM staff WHERE role <> 'teacher' ORDER BY username`)
 	if err != nil {
 		httpapi.DBError(w, err)
 		return
@@ -97,16 +98,24 @@ func (h *Handler) updateStaff(w http.ResponseWriter, r *http.Request) {
 	}
 	ctx := r.Context()
 	err = pgx.BeginFunc(ctx, h.store.db, func(tx pgx.Tx) error {
-		if _, err := tx.Exec(ctx, `
+		tag, err := tx.Exec(ctx, `
 			UPDATE staff SET password_hash = coalesce($2, password_hash),
 			                 is_active = coalesce($3, is_active)
-			WHERE staff_id = $1`, id, hash, in.Active); err != nil {
+			WHERE staff_id = $1 AND role <> 'teacher'`, id, hash, in.Active)
+		if err != nil {
 			return err
 		}
+		if tag.RowsAffected() == 0 {
+			return pgx.ErrNoRows
+		}
 		// Sign the account out everywhere.
-		_, err := tx.Exec(ctx, `DELETE FROM staff_token WHERE staff_id = $1`, id)
+		_, err = tx.Exec(ctx, `DELETE FROM staff_token WHERE staff_id = $1`, id)
 		return err
 	})
+	if errors.Is(err, pgx.ErrNoRows) {
+		httpapi.Error(w, http.StatusNotFound, "no such staff account")
+		return
+	}
 	if err != nil {
 		httpapi.DBError(w, err)
 		return

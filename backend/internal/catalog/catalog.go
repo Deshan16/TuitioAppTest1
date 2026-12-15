@@ -33,6 +33,7 @@ func (h *Handler) Register(mux *http.ServeMux, protect func(http.Handler) http.H
 	}
 	route("GET /api/v1/teachers", h.listTeachers)
 	route("POST /api/v1/teachers", h.createTeacher)
+	route("PUT /api/v1/teachers/{id}", h.updateTeacher)
 	route("GET /api/v1/courses", h.listCourses)
 	route("POST /api/v1/courses", h.createCourse)
 }

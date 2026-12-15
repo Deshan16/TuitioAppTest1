@@ -60,10 +60,15 @@ func run() error {
 	catalog.NewHandler(db).Register(mux, func(h http.Handler) http.Handler {
 		return authH.Require(h, "admin", "front_desk")
 	})
-	enrollment.NewHandler(db).Register(mux,
-		func(h http.Handler) http.Handler { return authH.Require(h, "admin", "front_desk") },
+
+	enr := enrollment.NewHandler(db)
+	enr.Register(mux,
+		func(h http.Handler) http.Handler { return authH.Require(h, "admin", "front-desk") },
 		func(h http.Handler) http.Handler { return authH.Require(h, "admin") },
 	)
+	go enr.RunAutoEnd(ctx)
+	enr.RegisterTeacher(mux, func(h http.Handler) http.Handler { return authH.Require(h, "teacher") })
+
 	student.NewHandler(student.NewStore(db)).Register(students)
 	mux.Handle("/api/v1/students", authH.Require(students, "admin", "front_desk"))
 	mux.Handle("/api/v1/students/{id}", authH.Require(students, "admin", "front_desk"))
